@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importadora Bicimoto SpA | Vehículos y Repuestos Líder en Chile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bici-red: #e31e24;
+            --bici-black: #0f1113;
+            --steel-gray: #f2f4f7;
+            --text-dark: #1a1a1a;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Syncopate', sans-serif; text-transform: uppercase; letter-spacing: -1px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+        /* 1. HERO SCREEN (AUTOMOTIVE PERFORMANCE) */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            background: linear-gradient(rgba(15, 17, 19, 0.8), rgba(15, 17, 19, 0.6)), 
+                        url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            color: var(--white); 
+            border-bottom: 8px solid var(--bici-red);
+        }
+        .hero-inner { width: 100%; text-align: left; }
+        .hero h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: 0.9; margin-bottom: 25px; color: var(--white); }
+        .hero p { font-size: 1.25rem; letter-spacing: 5px; font-weight: 300; text-transform: uppercase; color: var(--bici-red); border-left: 4px solid var(--bici-red); padding-left: 20px; }
+
+        /* SECTION UTILS */
+        section { padding: 120px 0; }
+        .tagline { color: var(--bici-red); font-weight: 700; font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .section-title { font-size: 3rem; margin-bottom: 50px; color: var(--bici-black); }
+
+        /* 2. ABOUT US (SANTIAGO LOGISTICS CORE) */
+        .about-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+        .about-text p { font-size: 1.1rem; color: #4b5563; margin-bottom: 25px; }
+
+        /* 3. SERVICES (IMPORT & WHOLESALE TRADE) */
+        .services { background: var(--steel-gray); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { padding: 50px; background: var(--white); border-top: 6px solid var(--bici-black); transition: var(--transition); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .service-card:hover { transform: translateY(-10px); border-top-color: var(--bici-red); }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.6rem; }
+        .service-card p { font-size: 0.95rem; color: #6b7280; }
+
+        /* 4. STRATEGIC EDGE (WHY US) */
+        .edge-block { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .edge-item h3 { font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; }
+        .edge-item h3::before { content: "»"; color: var(--bici-red); font-weight: 900; }
+        .edge-item p { color: #4b5563; font-size: 0.95rem; }
+
+        /* 5. LOGISTICS PIPELINE (PROCESS) */
+        .process { background: var(--bici-black); color: var(--white); }
+        .process h2 { color: var(--white); }
+        .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+        .process-step { position: relative; }
+        .step-num { font-family: 'Syncopate'; font-size: 5rem; color: rgba(227, 30, 36, 0.1); position: absolute; top: -45px; left: 0; }
+        .process-step h3 { margin-bottom: 15px; position: relative; z-index: 1; color: var(--bici-red); }
+        .process-step p { opacity: 0.7; font-weight: 300; font-size: 0.9rem; }
+
+        /* 6. ENGAGEMENT (CONTACT FORM) */
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.75rem; margin-bottom: 8px; text-transform: uppercase; color: var(--bici-black); }
+        .form-control { width: 100%; padding: 15px; border: 1px solid #e5e7eb; border-radius: 0; font-family: inherit; transition: var(--transition); }
+        .form-control:focus { border-color: var(--bici-red); outline: none; }
+        .submit-btn { padding: 18px 40px; background: var(--bici-red); color: white; border: none; font-weight: 700; cursor: pointer; transition: var(--transition); width: 100%; text-transform: uppercase; letter-spacing: 2px; }
+        .submit-btn:hover { background: var(--bici-black); }
+
+        /* 7. GLOBAL FOOTER (SITE CONTACTS) */
+        footer { padding: 80px 0; background: #0a0c0e; color: #9ca3af; border-top: 1px solid #1f2937; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; }
+        .footer-brand h2 { color: var(--white); font-size: 2.2rem; margin-bottom: 15px; }
+        .footer-info p { margin-bottom: 10px; font-size: 0.9rem; }
+        .footer-info strong { color: var(--bici-red); text-transform: uppercase; font-size: 0.75rem; display: block; margin-bottom: 4px; }
+        .copyright { margin-top: 60px; text-align: center; font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; }
+
+        @media (max-width: 992px) {
+            .about-wrap, .process-grid, .edge-block, .contact-wrap, .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <h1>Potencia en Movimiento</h1>
+                <p>Importadora Bicimoto SpA: Líderes en Distribución Automotriz en Santiago</p>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="about-wrap">
+                <div class="about-text">
+                    <span class="tagline">Nuestra Trayectoria</span>
+                    <h2 class="section-title">Excelenza en Importación y Comercio Mayorista</h2>
+                    <p>Ubicada en el núcleo empresarial de Santiago, Importadora Bicimoto SpA es una entidad líder en el sector de distribuidores mayoristas de repuestos y accesorios automotrices. Bajo la dirección de su Principal Clave, Lan Young Tsai, gestionamos una infraestructura robusta orientada al mercado de vehículos y partes motoras.</p>
+                    <p>Nuestra sede en Rio Refugio Nucleo Empresarial 9668 actúa como el motor logístico para la provisión de suministros críticos a través de Chile. Entendemos que la distribución automotriz requiere precisión técnica y un flujo constante de inventario para mantener a la nación en marcha.</p>
+                    <p>Como un pilar del comercio mayorista chileno con ingresos anuales modelados de $20.61 millones, apalancamos nuestra experiencia internacional para ofrecer calidad y fiabilidad industrial.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1486006396193-471a2abc881a?auto=format&fit=crop&q=80&w=1000" alt="Automotive Parts Warehouse" style="width:100%; border-radius: 4px; box-shadow: 20px 20px 0 var(--bici-red);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <span class="tagline">Capacidades</span>
+            <h2 class="section-title">Infrastructura de Suministro Automotriz</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Venta Mayorista de Repuestos</h3>
+                    <p>Gestionamos un catálogo exhaustivo de accesorios, neumáticos y partes críticas para vehículos motorizados. Nuestra red asegura que los comerciantes minoristas reciban productos que cumplen con estándares de durabilidad global.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Importación de Vehículos</h3>
+                    <p>Operamos activamente en la importación y comercio mayorista de vehículos y equipos de transporte. Como "Merchant Wholesalers", optimizamos la cadena de suministro desde el puerto hasta el centro de distribución.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Logística Multiactividad</h3>
+                    <p>Brindamos soporte integral dentro del sector del comercio minorista y mayorista, incluyendo el suministro para el hogar y ferretería técnica vinculada al rubro automotriz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="tagline">La Ventaja</span>
+            <h2 class="section-title">Por qué los Socios Eligen Bicimoto</h2>
+            <div class="edge-block">
+                <div class="edge-item">
+                    <h3>Centro Logístico Santiago</h3>
+                    <p>Nuestra ubicación estratégica en el Parque de Negocios Rio Refugio garantiza una distribución ágil hacia todas las regiones de Chile.</p>
+                </div>
+                <div class="edge-item">
+                    <h3>Liderazgo Experto</h3>
+                    <p>Lan Young Tsai supervisa personalmente los estándares operativos para asegurar una gestión de inventario eficiente y transparente.</p>
+                </div>
+                <div class="edge-item">
+                    <h3>Solidez Financiera</h3>
+                    <p>Con $20.61 millones en ingresos, demostramos la estabilidad y capacidad operativa necesaria para contratos de suministro a gran escala.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <span class="tagline" style="color: var(--bici-red);">Pipeline</span>
+            <h2 class="section-title" style="color: white;">Nuestra Ruta Operativa</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-num">01</div>
+                    <h3>Auditoría de Origen</h3>
+                    <p>Seleccionamos repuestos y vehículos que superan las normativas industriales de calidad y seguridad automotriz.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">02</div>
+                    <h3>Gestión de Aduanas</h3>
+                    <p>Nuestro equipo en Santiago utiliza técnicas avanzadas de staging mayorista para garantizar una nacionalización de stock rápida.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">03</div>
+                    <h3>Despacho Nacional</h3>
+                    <p>Cada lote es verificado antes del despacho final, asegurando la integridad técnica de cada componente entregado al mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="contact-wrap">
+                <div>
+                    <span class="tagline">Contacto</span>
+                    <h2 class="section-title">Inicie una Alianza de Suministro</h2>
+                    <p>Póngase en contacto con nuestra central en Santiago para catálogos mayoristas, cotizaciones por volumen o asociaciones comerciales estratégicas.</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>ENTIDAD COMERCIAL</label>
+                            <input type="text" class="form-control" placeholder="Nombre de su Empresa">
+                        </div>
+                        <div class="form-group">
+                            <label>EMAIL CORPORATIVO</label>
+                            <input type="email" class="form-control" placeholder="info@importadorabicimoto.pro">
+                        </div>
+                        <div class="form-group">
+                            <label>OBJETIVO DE SUMINISTRO</label>
+                            <textarea class="form-control" rows="5" placeholder="¿Cómo podemos potenciar su inventario automotriz?"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Ejecutar Enlace</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Bicimoto SpA</h2>
+                    <p>Distribución Automotriz. Integridad Chilena.</p>
+                </div>
+                <div class="footer-info">
+                    <p><strong>Casa Matriz Chile:</strong> Rio Refugio Nucleo Empresarial 9668, SANTIAGO, Santiago, 9020000 Chile</p>
+                    <p><strong>Consultas Digitales:</strong> info@importadorabicimoto.pro</p>
+                    <p><strong>Soporte Mayorista:</strong> info@importadorabicimoto.pro</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Importadora Bicimoto SpA. Todos los derechos reservados. Principal: Lan Young Tsai.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
